@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+  <type>pda</type>
+  <automaton>
+    <state id="0" name="qPush"><x>120.0</x><y>220.0</y><initial/></state>
+    <state id="1" name="qPop"><x>340.0</x><y>220.0</y></state>
+    <state id="2" name="qAccept"><x>560.0</x><y>220.0</y><final/></state>
+    <transition><from>0</from><to>0</to><read>a</read><pop>Z</pop><push>AZ</push></transition>
+    <transition><from>0</from><to>0</to><read>a</read><pop>A</pop><push>AA</push></transition>
+    <transition><from>0</from><to>1</to><pop>A</pop><push>A</push></transition>
+    <transition><from>1</from><to>1</to><read>b</read><pop>A</pop></transition>
+    <transition><from>1</from><to>2</to><pop>Z</pop><push>Z</push></transition>
+    <transition><from>0</from><to>2</to><pop>Z</pop><push>Z</push></transition>
+  </automaton>
+</structure>

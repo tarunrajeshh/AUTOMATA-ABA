@@ -1,0 +1,29 @@
+1. HOW TO RUN THE EXPERIMENT
+
+1. Open JFLAP 7.1.
+2. Choose File > Open and select the .jff file.
+3. For a DFA, NFA, or PDA, choose Input > Multiple Run, enter one input per row, then click Run Inputs.
+4. For a grammar, choose Input > Brute Force Parse, enter an input, then click Start.
+5. To test the empty string (epsilon), leave the input blank.
+
+2. TABLE
+
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| File name                        | JFLAP selection    | JFLAP run option   | Inputs                    | Expected output               | What it is / how it works                  |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| parity_dfa.jff                   | Finite Automaton   | Multiple Run       | 1, 001, 010, 111, 0, 11,  | Accept: 1, 001, 010, 111.     | Tracks parity of 0s and 1s; accepts even   |
+|                                  | (DFA)              |                    | 01, empty                 | Reject: 0, 11, 01, empty.     | 0s and odd 1s.                             |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| regular_nfa_ends_01.jff          | Finite Automaton   | Multiple Run       | 01, 101, 0001, 10, 011,   | Accept: 01, 101, 0001.        | Accepts strings ending in 01; guesses      |
+|                                  | (NFA)              |                    | empty                     | Reject: 10, 011, empty.       | where that suffix begins.                  |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| regular_grammar_even0_odd1.jff   | Grammar (regular)  | Brute Force Parse  | 1, 001, 010, 111, 0, 11,  | Accept: 1, 001, 010, 111.     | Right-linear grammar equivalent to the     |
+|                                  |                    |                    | 01, empty                 | Reject: 0, 11, 01, empty.     | parity DFA; variables represent its        |
+|                                  |                    |                    |                           |                               | states.                                    |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| cfg_equal_as_bs.jff              | Grammar (CFG)      | Brute Force Parse  | ab, aabb, aaabbb, aab,    | Accept: empty, ab, aabb,      | Generates a^n b^n (n >= 0): S -> aSb or S  |
+|                                  |                    |                    | abb, ba, empty            | aaabbb. Reject: aab, abb, ba. | -> epsilon.                                |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
+| pda_equal_as_bs.jff              | Pushdown Automaton | Multiple Run       | ab, aabb, aaabbb, aab,    | Accept: empty, ab, aabb,      | Pushes one marker per a, then pops one per |
+|                                  |                    |                    | abb, ba, empty            | aaabbb. Reject: aab, abb, ba. | b; accepts at the bottom stack marker.     |
++----------------------------------+--------------------+--------------------+---------------------------+-------------------------------+--------------------------------------------+
